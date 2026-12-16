@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NAFIS — Choy marosimi</title>
+<meta name="description" content="Nafis — choy marosimi. Qoʻlda tanlangan choylar va nafis ingliz chinni piyola. (Demo sayt)">
+<meta name="theme-color" content="#0b0907">
+<meta property="og:title" content="NAFIS — Har piyolada sukunat">
+<meta property="og:description" content="Choy marosimi: 3D sahna, tanlangan kolleksiya va nafis chinni piyola.">
+<meta property="og:image" content="img/poster.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ───────── yuklanish ekrani ───────── -->
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="ld-box">
+    <div class="ld-brand">NAFIS</div>
+    <div class="ld-sub">choy marosimi</div>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+    <div class="ld-pct"><span id="ldPct">0</span><small>%</small></div>
+    <div class="ld-actions" id="ldActions">
+      <button class="btn btn-gold" id="enterBtn" type="button"><span>Kirish</span></button>
+      <button class="ld-mute" id="enterMute" type="button">ovozsiz kirish</button>
+    </div>
+    <p class="ld-note" id="ldNote">3D sahna yuklanmoqda…</p>
+  </div>
+</div>
+
+<!-- ───────── tepa menyu ───────── -->
+<header class="nav" id="nav">
+  <a class="brand" href="#hero" aria-label="Nafis — bosh sahifa"><i class="brand-mark"></i><span>NAFIS</span></a>
+  <nav class="nav-links" aria-label="Boʻlimlar">
+    <a href="#ritual">Marosim</a>
+    <a href="#collection">Kolleksiya</a>
+    <a href="#cup">Piyola</a>
+    <a href="#end">Aloqa</a>
+  </nav>
+  <div class="nav-tools">
+    <button class="icon-btn" id="soundBtn" type="button" aria-label="Ovozni yoqish" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><g class="snd-on"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.6 7.6 0 0 1 0 11"/></g><path class="snd-off" d="M16 9.5l5 5m0-5l-5 5"/></svg>
+    </button>
+    <button class="btn btn-line btn-sm" type="button" data-order="cup"><span>Buyurtma</span></button>
+    <button class="burger" id="burger" type="button" aria-label="Menyu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <a href="#ritual">Marosim</a><a href="#collection">Kolleksiya</a><a href="#cup">Piyola</a><a href="#end">Aloqa</a>
+  <button class="btn btn-gold" type="button" data-order="cup"><span>Buyurtma berish</span></button>
+</div>
+
+<ol class="dots" id="dots" aria-label="Boʻlimlar">
+  <li><a href="#hero" data-i="0"><span>01</span><em>Bosh sahifa</em></a></li>
+  <li><a href="#ritual" data-i="1"><span>02</span><em>Marosim</em></a></li>
+  <li><a href="#collection" data-i="2"><span>03</span><em>Kolleksiya</em></a></li>
+  <li><a href="#cup" data-i="3"><span>04</span><em>Piyola</em></a></li>
+</ol>
+
+<main id="top">
+
+<!-- ───────── 01 · bosh sahifa ───────── -->
+<section class="sec hero" id="hero">
+  <div class="wrap">
+    <div class="panel hero-panel">
+      <p class="eyebrow rv" style="--d:0">Choy marosimi · Tanlangan kolleksiya</p>
+      <h1 class="display">
+        <span class="ln"><span style="--d:120">Har piyolada</span></span>
+        <span class="ln"><span style="--d:260"><em>sukunat.</em></span></span>
+      </h1>
+      <p class="lead rv" style="--d:480">Qoʻlda tanlangan choy barglari, nafis chinni va shoshilmay damlanadigan daqiqalar. Nafis — choyni san’at darajasiga koʻtaradi.</p>
+      <div class="cta rv" style="--d:640">
+        <a class="btn btn-gold" href="#collection"><span>Kolleksiyani kashf eting</span></a>
+        <button class="btn btn-ghost" id="replay" type="button" disabled>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.5H8"/></svg>
+          <span>Animatsiyani qayta koʻrish</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="hero-foot rv" style="--d:900">
+    <div class="scroll-hint"><span>Pastga suring</span><i></i></div>
+    <p class="hero-meta">3D · sichqoncha bilan kamerani qimirlating</p>
+  </div>
+  <button class="skip" id="skip" type="button">Oʻtkazib yuborish <span aria-hidden="true">→</span></button>
+</section>
+
+<!-- ───────── 02 · marosim ───────── -->
+<section class="sec ritual" id="ritual">
+  <div class="wrap right">
+    <div class="panel">
+      <p class="eyebrow rv">02 — Marosim</p>
+      <h2 class="h2 rv" style="--d:80">Uch qadamda <em>mukammal</em> piyola</h2>
+      <ol class="steps">
+        <li class="rv" style="--d:160"><span class="num">01</span><div><h3>Suv</h3><p>Toza suvni 85° gacha qizdiring. Shoshilmang: tinch qaynash — choyning birinchi sukuti.</p></div></li>
+        <li class="rv" style="--d:260"><span class="num">02</span><div><h3>Dam</h3><p>Barglar uch daqiqa erkin ochilsin. Har bir koʻpik, har bir tus — alohida hikoya.</p></div></li>
+        <li class="rv" style="--d:360"><span class="num">03</span><div><h3>Hoʻpla</h3><p>Piyolani ikki qoʻllab tuting, hidlang va sekin hoʻplang. Qolgani oʻzi keladi.</p></div></li>
+      </ol>
+      <p class="quote rv" style="--d:460">“Choy — shoshilmaydiganlar uchun yaratilgan ichimlik.”</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 03 · kolleksiya ───────── -->
+<section class="sec collection" id="collection">
+  <div class="wrap">
+    <div class="panel wide">
+      <p class="eyebrow rv">03 — Kolleksiya</p>
+      <h2 class="h2 rv" style="--d:80">Toʻrt tus, <em>toʻrt kayfiyat</em></h2>
+      <div class="cards">
+        <article class="card rv" style="--d:140">
+          <span class="swatch" style="--c1:#4a1f08;--c2:#b4742a" aria-hidden="true"></span>
+          <p class="tag">Qora · Assam</p>
+          <h3>Imperator</h3>
+          <p class="note">Boy va mayin: asal, quritilgan meva va yogʻoch ohangi.</p>
+          <div class="row"><span class="price">185 000 <small>soʻm · 100 g</small></span><button class="add" type="button" data-order="imperator" aria-label="Imperator choyini buyurtma qilish">+</button></div>
+        </article>
+        <article class="card rv" style="--d:220">
+          <span class="swatch" style="--c1:#6c7d2a;--c2:#d4c15a" aria-hidden="true"></span>
+          <p class="tag">Koʻk · Oolong</p>
+          <h3>Jade</h3>
+          <p class="note">Gul va qaymoq nafasi, uzoq saqlanuvchi shirin ta’m.</p>
+          <div class="row"><span class="price">240 000 <small>soʻm · 100 g</small></span><button class="add" type="button" data-order="jade" aria-label="Jade choyini buyurtma qilish">+</button></div>
+        </article>
+        <article class="card rv" style="--d:300">
+          <span class="swatch" style="--c1:#c9b36a;--c2:#f1e6b8" aria-hidden="true"></span>
+          <p class="tag">Oq · Kumush uchlar</p>
+          <h3>Shabnam</h3>
+          <p class="note">Eng nozik tur: yengil, shirin, tong shabnamiday toza.</p>
+          <div class="row"><span class="price">320 000 <small>soʻm · 100 g</small></span><button class="add" type="button" data-order="shabnam" aria-label="Shabnam choyini buyurtma qilish">+</button></div>
+        </article>
+        <article class="card rv" style="--d:380">
+          <span class="swatch" style="--c1:#8e3a3f;--c2:#e39a86" aria-hidden="true"></span>
+          <p class="tag">Gulli · Yasmin</p>
+          <h3>Bahor bogʻi</h3>
+          <p class="note">Yasmin, atirgul va bergamot — ochilayotgan bogʻ hidi.</p>
+          <div class="row"><span class="price">210 000 <small>soʻm · 100 g</small></span><button class="add" type="button" data-order="bahor" aria-label="Bahor bogʻi choyini buyurtma qilish">+</button></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 04 · piyola ───────── -->
+<section class="sec product" id="cup">
+  <div class="drag" id="drag" aria-hidden="true"><span class="drag-hint"><i></i><b class="dh-fine">sudrab aylantiring</b><b class="dh-touch">barmoq bilan aylantiring</b><i></i></span></div>
+  <div class="wrap right">
+    <div class="panel">
+      <p class="eyebrow rv">04 — Imzo toʻplam</p>
+      <h2 class="h2 rv" style="--d:80">England <em>Tea Cup</em></h2>
+      <p class="lead rv" style="--d:160">Yupqa devorli suyak chinni, pion gullari va koʻk unutma-meni naqshi, tilla hoshiya. Mos likopcha bilan toʻplam sifatida taqdim etiladi.</p>
+      <dl class="specs rv" style="--d:240">
+        <div><dt>Material</dt><dd>Suyak chinni</dd></div>
+        <div><dt>Hajmi</dt><dd>220 ml</dd></div>
+        <div><dt>Hoshiya</dt><dd>Tilla boʻyoq</dd></div>
+        <div><dt>Toʻplam</dt><dd>Piyola + likopcha</dd></div>
+      </dl>
+      <div class="buy rv" style="--d:320">
+        <div class="price-big">480 000 <small>soʻm</small></div>
+        <button class="btn btn-gold" type="button" data-order="cup"><span>Buyurtma berish</span></button>
+      </div>
+      <ul class="perks rv" style="--d:400">
+        <li>Sovgʻa qutisida</li>
+        <li>Toshkent boʻylab 1 kunda yetkazish</li>
+        <li>7 kun ichida almashtirish</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ───────── pastki qism ───────── -->
+<footer class="foot" id="end">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="logo">NAFIS</div>
+        <p>Choy marosimi. Har piyolada — sukunat.</p>
+      </div>
+      <div class="foot-col"><h4>Sahifalar</h4><a href="#ritual">Marosim</a><a href="#collection">Kolleksiya</a><a href="#cup">Piyola</a></div>
+      <div class="foot-col"><h4>Aloqa</h4><span>salom@nafis.example</span><span>+998 90 000 00 00</span><span>Toshkent, Oʻzbekiston</span></div>
+    </div>
+    <div class="foot-bot">
+      <p class="demo">Bu — demo sayt: brend nomi, narxlar va buyurtma tizimi xayoliy. Buyurtmalar faqat sizning brauzeringizda saqlanadi.</p>
+      <p class="credits">3D modellar (Sketchfab):
+        <a href="https://sketchfab.com/3d-models/chinese-style-tea-table-3f0bae38d9a74ff6bf9ac5fcfb9fd176" target="_blank" rel="noopener">“Chinese style tea table”</a> — <a href="https://sketchfab.com/D.art" target="_blank" rel="noopener">DailyArt</a>, <a href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>;
+        <a href="https://sketchfab.com/3d-models/england-tea-cup-54d1cfdc6ae541729754b6f9be0496f7" target="_blank" rel="noopener">“England Tea Cup”</a> — <a href="https://sketchfab.com/chung_the_artist" target="_blank" rel="noopener">chung_the_artist</a>, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+      </p>
+      <p class="copy">© 2026 Nafis · Demo</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ───────── buyurtma oynasi ───────── -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="m-back" data-close></div>
+  <div class="m-card">
+    <button class="m-x" type="button" data-close aria-label="Yopish">×</button>
+    <div id="mForm">
+      <p class="eyebrow">Buyurtma</p>
+      <h3 id="mTitle">England Tea Cup</h3>
+      <p class="m-item" id="mItem">Piyola + likopcha · 480 000 soʻm</p>
+      <form id="orderForm" novalidate>
+        <label class="fld"><span>Ismingiz</span><input name="name" autocomplete="name" maxlength="40" placeholder="Masalan, Dilnoza" required><em class="err">Iltimos, ismingizni kiriting</em></label>
+        <label class="fld"><span>Telefon</span><input name="phone" inputmode="tel" autocomplete="tel" maxlength="19" placeholder="+998 90 123 45 67" required><em class="err">Telefon raqamini toʻliq kiriting</em></label>
+        <div class="fld qty"><span>Soni</span>
+          <div class="stepper"><button type="button" data-q="-1" aria-label="Kamaytirish">−</button><b id="qty">1</b><button type="button" data-q="1" aria-label="Koʻpaytirish">+</button></div>
+        </div>
+        <div class="m-total"><span>Jami</span><b id="mTotal">480 000 soʻm</b></div>
+        <button class="btn btn-gold wide" type="submit"><span>Buyurtmani yuborish</span></button>
+        <p class="m-note">Bu — demo. Ma’lumotlar hech qayerga yuborilmaydi, faqat shu brauzerda saqlanadi.</p>
+      </form>
+    </div>
+    <div id="mDone" hidden>
+      <div class="done-mark"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>Rahmat, <span id="mName">doʻstim</span>!</h3>
+      <p class="m-item">Buyurtma <b id="mId">#NF-0000</b> qabul qilindi.</p>
+      <p class="m-note">Operatorimiz tez orada <b id="mPhone"></b> raqamiga qoʻngʻiroq qiladi. (Demo — haqiqiy buyurtma yuborilmadi.)</p>
+      <button class="btn btn-gold" type="button" data-close><span>Yopish</span></button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
